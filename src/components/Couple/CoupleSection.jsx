@@ -12,27 +12,41 @@ gsap.registerPlugin(ScrollTrigger);
 function CoupleCard({ person, role, index }) {
   return (
     <div className={`couple-card couple-card-${index}`}>
-      <div className="couple-photo-frame">
-        <div className="couple-photo-inner">
+      <div className="couple-photo-frame heart-photo-frame">
+
+        <div className="couple-photo-inner heart-photo-inner">
           <img
             src={person.image}
-            alt={`${person.fullName} - ${role}`}
-            loading="lazy"
+            alt={person.fullName}
           />
 
           <div className="couple-photo-overlay" />
+
+          <div className="couple-photo-monogram">
+            {person.initial}
+          </div>
         </div>
 
-        <div className="couple-frame-corner corner-tl" />
-        <div className="couple-frame-corner corner-tr" />
-        <div className="couple-frame-corner corner-bl" />
-        <div className="couple-frame-corner corner-br" />
+        {/* Animated golden heart outline */}
+        <svg
+          className="heart-outline-animation"
+          viewBox="0 0 100 90"
+          aria-hidden="true"
+        >
+          <path
+            className="heart-outline-track"
+            d="M50 84 C42 77 7 53 7 28 C7 12 19 4 32 4 C41 4 47 10 50 18 C53 10 59 4 68 4 C81 4 93 12 93 28 C93 53 58 77 50 84 Z"
+          />
 
-        <div className="couple-photo-monogram">
-          {person.initial}
-        </div>
+          <path
+            className="heart-outline-runner"
+            d="M50 84 C42 77 7 53 7 28 C7 12 19 4 32 4 C41 4 47 10 50 18 C53 10 59 4 68 4 C81 4 93 12 93 28 C93 53 58 77 50 84 Z"
+          />
+        </svg>
+
       </div>
 
+      {/* Couple details */}
       <div className="couple-card-content">
         <span className="couple-role">{role}</span>
 
@@ -40,7 +54,7 @@ function CoupleCard({ person, role, index }) {
 
         <div className="couple-name-divider">
           <span />
-          <Heart size={14} />
+          <Heart size={14} strokeWidth={1.5} />
           <span />
         </div>
 
@@ -57,41 +71,41 @@ export default function CoupleSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+
       gsap.from(".couple-section-heading > *", {
-        y: 35,
+        y: 25,
         opacity: 0,
-        stagger: 0.2,
-        duration: 1,
+        stagger: 0.15,
+        duration: 0.9,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".couple-section-heading",
-          start: "top 80%",
+          start: "top 85%",
           once: true,
         },
       });
 
       gsap.from(".couple-card", {
-        y: 100,
+        y: 55,
         opacity: 0,
-        stagger: 0.3,
-        duration: 1.3,
+        stagger: 0.2,
+        duration: 1.1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".couple-cards",
-          start: "top 75%",
+          start: "top 82%",
           once: true,
         },
       });
 
-      gsap.from(".couple-card-content", {
-        y: 25,
+      gsap.from(".couple-middle-heart", {
+        scale: 0.5,
         opacity: 0,
         duration: 1,
-        delay: 0.4,
-        stagger: 0.3,
+        ease: "back.out(1.7)",
         scrollTrigger: {
           trigger: ".couple-cards",
-          start: "top 70%",
+          start: "top 82%",
           once: true,
         },
       });
@@ -109,52 +123,63 @@ export default function CoupleSection() {
     >
       <div className="couple-section-background" />
 
-      <div className="couple-section-heading">
-        <div className="section-eyebrow">
-          <Sparkles size={15} />
-          TWO SOULS, ONE JOURNEY
-          <Sparkles size={15} />
+      <div className="couple-section-inner">
+
+        {/* Section heading */}
+        <div className="couple-section-heading">
+
+          <div className="section-eyebrow">
+            <Sparkles size={14} strokeWidth={1.4} />
+            TWO SOULS, ONE JOURNEY
+            <Sparkles size={14} strokeWidth={1.4} />
+          </div>
+
+          <h2>
+            Meet The <span>Couple</span>
+          </h2>
+
+          <p>
+            Two beautiful souls brought together by love,
+            blessings and destiny.
+          </p>
+
+          <div className="royal-divider">
+            <span />
+            <span>✧</span>
+            <span />
+          </div>
+
         </div>
 
-        <h2>
-          Meet The <span>Couple</span>
-        </h2>
+        {/* Couple cards */}
+        <div className="couple-cards">
 
-        <p>
-          Two beautiful souls brought together by love,
-          blessings and destiny.
-        </p>
+          <CoupleCard
+            person={groom}
+            role="THE GROOM"
+            index={1}
+          />
 
-        <div className="royal-divider">
-          <span />
+          <div className="couple-middle-heart">
+            <Heart size={30} strokeWidth={1.2} />
+            <span>FOREVER</span>
+          </div>
+
+          <CoupleCard
+            person={bride}
+            role="THE BRIDE"
+            index={2}
+          />
+
+        </div>
+
+        {/* Bottom note */}
+        <div className="couple-bottom-note">
           <span>✧</span>
-          <span />
-        </div>
-      </div>
-
-      <div className="couple-cards">
-        <CoupleCard
-          person={groom}
-          role="THE GROOM"
-          index={1}
-        />
-
-        <div className="couple-middle-heart">
-          <Heart size={34} />
-          <span>FOREVER</span>
+          A NEW CHAPTER BEGINS
+          <span>✧</span>
         </div>
 
-        <CoupleCard
-          person={bride}
-          role="THE BRIDE"
-          index={2}
-        />
-      </div>
-
-      <div className="couple-bottom-note">
-        <span>✧</span>
-        A NEW CHAPTER BEGINS
-        <span>✧</span>
       </div>
     </section>
   );

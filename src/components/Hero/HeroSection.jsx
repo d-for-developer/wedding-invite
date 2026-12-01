@@ -2,7 +2,12 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, Sparkles, MapPin, CalendarDays } from "lucide-react";
+import {
+  ArrowDown,
+  Sparkles,
+  MapPin,
+  CalendarDays,
+} from "lucide-react";
 
 import { weddingData } from "../../data/weddingData";
 import "./HeroSection.css";
@@ -12,7 +17,6 @@ gsap.registerPlugin(ScrollTrigger);
 export default function HeroSection() {
   const heroRef = useRef(null);
   const imageRef = useRef(null);
-  const contentRef = useRef(null);
 
   const { groom, bride, wedding, hero } = weddingData;
 
@@ -26,41 +30,50 @@ export default function HeroSection() {
 
       timeline
         .from(".hero-eyebrow", {
-          y: 30,
+          y: 25,
           opacity: 0,
-          duration: 1,
+          duration: 0.9,
         })
         .from(
           ".hero-heading",
           {
-            y: 55,
+            y: 35,
             opacity: 0,
-            duration: 1.2,
+            duration: 1,
           },
           "-=0.5"
         )
         .from(
           ".hero-couple-names",
           {
-            scale: 0.88,
+            scale: 0.92,
             opacity: 0,
-            duration: 1.3,
+            duration: 1.1,
+          },
+          "-=0.6"
+        )
+        .from(
+          ".hero-divider",
+          {
+            scaleX: 0,
+            opacity: 0,
+            duration: 0.7,
           },
           "-=0.6"
         )
         .from(
           ".hero-description",
           {
-            y: 25,
+            y: 20,
             opacity: 0,
-            duration: 0.9,
+            duration: 0.8,
           },
-          "-=0.6"
+          "-=0.4"
         )
         .from(
           ".hero-details",
           {
-            y: 20,
+            y: 18,
             opacity: 0,
             duration: 0.8,
           },
@@ -70,9 +83,9 @@ export default function HeroSection() {
           ".hero-scroll",
           {
             opacity: 0,
-            duration: 0.8,
+            duration: 0.7,
           },
-          "-=0.2"
+          "-=0.3"
         );
 
       gsap.to(imageRef.current, {
@@ -103,7 +116,7 @@ export default function HeroSection() {
   }, []);
 
   const scrollToNext = () => {
-    const target = document.querySelector("#story");
+    const target = document.querySelector("#couple");
 
     target?.scrollIntoView({
       behavior: "smooth",
@@ -117,15 +130,16 @@ export default function HeroSection() {
       id="home"
       className="hero-section"
     >
-      {/* Background */}
+      {/* Background image */}
       <div
         ref={imageRef}
         className="hero-background"
       />
 
+      {/* Dark overlay */}
       <div className="hero-overlay" />
 
-      {/* Decorative elements */}
+      {/* Decorative mandalas */}
       <div className="hero-mandala hero-mandala-left">
         ✺
       </div>
@@ -134,7 +148,8 @@ export default function HeroSection() {
         ✺
       </div>
 
-      <div className="hero-frame">
+      {/* Gold corner ornaments - no connecting border */}
+      <div className="hero-frame" aria-hidden="true">
         <span className="frame-corner top-left" />
         <span className="frame-corner top-right" />
         <span className="frame-corner bottom-left" />
@@ -142,15 +157,12 @@ export default function HeroSection() {
       </div>
 
       {/* Hero content */}
-      <div
-        ref={contentRef}
-        className="hero-content"
-      >
+      <div className="hero-content">
         <div className="hero-eyebrow">
           <span />
-          <Sparkles size={15} />
+          <Sparkles size={15} strokeWidth={1.4} />
           {hero.eyebrow}
-          <Sparkles size={15} />
+          <Sparkles size={15} strokeWidth={1.4} />
           <span />
         </div>
 
@@ -183,7 +195,7 @@ export default function HeroSection() {
         {/* Wedding details */}
         <div className="hero-details">
           <div className="hero-detail-item">
-            <CalendarDays size={17} />
+            <CalendarDays size={18} strokeWidth={1.4} />
 
             <div>
               <span>THE WEDDING DAY</span>
@@ -194,7 +206,7 @@ export default function HeroSection() {
           <div className="hero-detail-separator" />
 
           <div className="hero-detail-item">
-            <MapPin size={17} />
+            <MapPin size={18} strokeWidth={1.4} />
 
             <div>
               <span>CELEBRATION VENUE</span>
@@ -203,12 +215,14 @@ export default function HeroSection() {
           </div>
         </div>
 
+        {/* Scroll indicator */}
         <button
+          type="button"
           className="hero-scroll"
           onClick={scrollToNext}
+          aria-label="Scroll to explore the wedding website"
         >
           <span>SCROLL TO EXPLORE</span>
-
           <ArrowDown size={16} />
         </button>
       </div>
