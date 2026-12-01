@@ -1,0 +1,492 @@
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080807;
+}
+
+.welcome-background {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(139, 100, 35, 0.19),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at bottom,
+      rgba(184, 149, 72, 0.08),
+      transparent 55%
+    ),
+    #080807;
+}
+
+/* Main content */
+
+.welcome-content {
+  position: relative;
+  z-index: 5;
+  width: min(90%, 750px);
+  text-align: center;
+  padding: 35px 15px;
+  transition: opacity 0.7s ease;
+}
+
+.top-ornament,
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--gold-light);
+}
+
+.top-ornament span,
+.gold-divider span {
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-light)
+  );
+}
+
+.top-ornament span:last-child,
+.gold-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.welcome-eyebrow {
+  margin-top: 34px;
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.welcome-monogram {
+  margin: 35px auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+
+  font-family: 'Great Vibes', cursive;
+  font-size: 65px;
+  color: var(--gold-light);
+
+  text-shadow:
+    0 0 15px rgba(223, 194, 123, 0.35),
+    0 0 40px rgba(184, 149, 72, 0.3);
+
+  animation: monogramGlow 4s ease-in-out infinite;
+}
+
+.monogram-heart {
+  color: var(--gold);
+  animation: heartbeat 2s infinite;
+}
+
+.welcome-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+
+  font-family: 'Cinzel', serif;
+  font-size: clamp(36px, 8vw, 76px);
+  font-weight: 500;
+  letter-spacing: 5px;
+  line-height: 1.15;
+
+  background: linear-gradient(
+    110deg,
+    #80601f,
+    #f3d998,
+    #a77b2b,
+    #f3d998,
+    #80601f
+  );
+
+  background-size: 250% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: goldShimmer 7s linear infinite;
+}
+
+.ampersand {
+  font-family: 'Great Vibes', cursive;
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--gold-light);
+}
+
+.gold-divider {
+  margin: 30px auto;
+}
+
+.welcome-description {
+  max-width: 480px;
+  margin: auto;
+  font-size: 19px;
+  line-height: 1.8;
+  color: var(--ivory);
+  font-weight: 300;
+}
+
+.welcome-subtitle {
+  margin-top: 17px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* Open invitation button */
+
+.open-invitation-button {
+  position: relative;
+  margin-top: 40px;
+  min-width: 230px;
+  padding: 15px 24px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  background: linear-gradient(
+    120deg,
+    #80601f,
+    #dfc27b,
+    #a77b2b
+  );
+
+  border: 1px solid var(--gold-light);
+  border-radius: 2px;
+
+  color: #120f08;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition: all 0.4s ease;
+  box-shadow: 0 0 25px rgba(184, 149, 72, 0.2);
+}
+
+.open-invitation-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.45),
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.8s ease;
+}
+
+.open-invitation-button:hover::before {
+  transform: translateX(110%);
+}
+
+.open-invitation-button:hover {
+  box-shadow: 0 0 40px rgba(223, 194, 123, 0.45);
+  transform: translateY(-3px);
+}
+
+.open-invitation-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.welcome-footer {
+  margin-top: 50px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: rgba(223, 194, 123, 0.6);
+}
+
+/* Curtains */
+
+.curtains {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  pointer-events: none;
+}
+
+.curtain {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      transparent 15px,
+      rgba(0, 0, 0, 0.2) 30px
+    ),
+    linear-gradient(
+      90deg,
+      #080705,
+      #211a0d,
+      #100e09,
+      #211a0d,
+      #080705
+    );
+
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.9);
+}
+
+.curtain-left {
+  border-right: 2px solid rgba(184, 149, 72, 0.5);
+}
+
+.curtain-right {
+  border-left: 2px solid rgba(184, 149, 72, 0.5);
+}
+
+.curtain-pattern {
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(184, 149, 72, 0.45);
+  opacity: 0.65;
+}
+
+.curtain-pattern::before,
+.curtain-pattern::after {
+  content: "✺";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 35px;
+}
+
+.curtain-pattern::before {
+  top: 20%;
+}
+
+.curtain-pattern::after {
+  bottom: 20%;
+}
+
+.curtain-border {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #dfc27b,
+    #80601f,
+    #dfc27b,
+    transparent
+  );
+}
+
+.curtain-left .curtain-border {
+  right: 15px;
+}
+
+.curtain-right .curtain-border {
+  left: 15px;
+}
+
+/* Curtain opening animation */
+
+.is-opening .curtain-left {
+  animation: curtainLeftOpen 1.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.is-opening .curtain-right {
+  animation: curtainRightOpen 1.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.is-opening .welcome-content {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.opening-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #080807;
+  pointer-events: none;
+}
+
+/* Golden particles */
+
+.particles-container {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gold-particle {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  background: #dfc27b;
+  box-shadow:
+    0 0 7px #dfc27b,
+    0 0 15px rgba(184, 149, 72, 0.7);
+
+  opacity: 0;
+  animation: particleFloat 10s linear infinite;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  80% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translate3d(40px, -110vh, 0) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Decorative mandala */
+
+.mandala {
+  position: absolute;
+  z-index: -1;
+  color: rgba(184, 149, 72, 0.1);
+  font-size: clamp(170px, 35vw, 420px);
+  pointer-events: none;
+  animation: mandalaRotate 90s linear infinite;
+}
+
+.mandala-one {
+  left: -120px;
+  top: 5%;
+}
+
+.mandala-two {
+  right: -120px;
+  bottom: 0;
+  animation-direction: reverse;
+}
+
+@keyframes mandalaRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes curtainLeftOpen {
+  to {
+    transform: translateX(-105%);
+  }
+}
+
+@keyframes curtainRightOpen {
+  to {
+    transform: translateX(105%);
+  }
+}
+
+@keyframes goldShimmer {
+  to { background-position: 250% center; }
+}
+
+@keyframes monogramGlow {
+  50% {
+    text-shadow: 0 0 30px rgba(223, 194, 123, 0.7);
+  }
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .welcome-content {
+    width: 94%;
+    padding: 20px 10px;
+  }
+
+  .welcome-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .welcome-monogram {
+    font-size: 52px;
+  }
+
+  .welcome-names {
+    font-size: clamp(34px, 10vw, 50px);
+    letter-spacing: 2px;
+  }
+
+  .welcome-description {
+    font-size: 16px;
+    padding: 0 12px;
+  }
+
+  .welcome-footer {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .curtain-pattern {
+    inset: 10px;
+  }
+
+  .curtain-border {
+    width: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-particle,
+  .mandala,
+  .welcome-monogram {
+    animation: none;
+  }
+
+  .is-opening .curtain-left,
+  .is-opening .curtain-right {
+    animation-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,103 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&display=swap');
+
+:root {
+  font-family: 'Cormorant Garamond', serif;
+
+  --black: #080807;
+  --black-soft: #11100d;
+  --black-card: #18150f;
+
+  --gold: #b89548;
+  --gold-light: #dfc27b;
+  --gold-dark: #76551d;
+  --gold-bright: #f3d998;
+
+  --ivory: #f5ecd8;
+  --text-muted: #b5a88d;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--black);
+}
+
+body {
+  min-width: 320px;
+  background: var(--black);
+  color: var(--ivory);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 5px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Section navigation offset */
+html {
+  scroll-padding-top: 90px;
+}
+
+section[id] {
+  scroll-margin-top: 20px;
+}
+
+/* Consistent section typography */
+.section-eyebrow {
+  text-transform: uppercase;
+}
+
+/* Prevent horizontal overflow */
+.wedding-website {
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+}
+

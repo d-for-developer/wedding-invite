@@ -1,0 +1,51 @@
+
+.wedding-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 24px 5%;
+  border-top: 1px solid rgba(184, 149, 72, 0.3);
+  background: #080807;
+  text-align: center;
+}
+
+.footer-blessing {
+  color: var(--gold-light);
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.wedding-footer p {
+  color: var(--text-muted);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.footer-heart {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.footer-copyright {
+  color: var(--gold-dark);
+  font-family: "Cinzel", serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 650px) {
+  .wedding-footer {
+    flex-direction: column;
+    gap: 9px;
+    padding: 25px 18px;
+  }
+
+  .wedding-footer p {
+    max-width: 350px;
+    line-height: 1.5;
+  }
+}

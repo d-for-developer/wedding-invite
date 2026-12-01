@@ -1,0 +1,100 @@
+
+.main-wedding {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(184, 149, 72, 0.15),
+      transparent 65%
+    ),
+    #080807;
+}
+
+.main-wedding-content {
+  text-align: center;
+  max-width: 750px;
+  animation: mainReveal 1.5s ease both;
+}
+
+.main-ornament {
+  font-size: 70px;
+  color: var(--gold);
+}
+
+.main-eyebrow,
+.next-milestone {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.main-wedding h1 {
+  margin: 30px 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
+  font-size: clamp(40px, 9vw, 85px);
+  color: var(--gold-light);
+}
+
+.main-wedding h1 span {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+}
+
+.main-description {
+  color: var(--ivory);
+  font-size: 21px;
+}
+
+.main-gold-line {
+  height: 1px;
+  width: 150px;
+  margin: 35px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-light),
+    transparent
+  );
+}
+
+@keyframes mainReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wedding-website {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--black);
+  overflow: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}

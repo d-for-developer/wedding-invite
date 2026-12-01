@@ -1,0 +1,109 @@
+
+.digital-blessings {
+  position: relative;
+  padding: 100px 5%;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(184,149,72,.12),
+      transparent 65%
+    ),
+    #0b0a08;
+  text-align: center;
+}
+
+.blessings-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.blessings-symbol {
+  display: block;
+  margin: 20px 0;
+  color: var(--gold-light);
+  font-size: 35px;
+}
+
+.blessings-inner h2 {
+  color: var(--gold-light);
+  font-family: "Cinzel", serif;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 500;
+}
+
+.blessings-message {
+  max-width: 550px;
+  margin: 20px auto 35px;
+  color: var(--text-muted);
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.blessings-qr-card {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 17px;
+  padding: 22px;
+  border: 1px solid rgba(184,149,72,.55);
+  background: #11100d;
+}
+
+.blessings-qr-card span {
+  color: var(--gold-light);
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.blessings-button {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 30px auto;
+  padding: 15px 25px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--black);
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.blessings-button:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.blessings-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.blessings-footer svg {
+  color: var(--gold);
+}
+
+@media(max-width:600px) {
+  .digital-blessings {
+    padding: 80px 20px;
+  }
+
+  .blessings-message {
+    font-size: 17px;
+  }
+
+  .blessings-qr-card {
+    padding: 17px;
+  }
+}

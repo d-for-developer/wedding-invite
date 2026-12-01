@@ -1,0 +1,358 @@
+.events-section {
+  position: relative;
+  overflow: hidden;
+  padding: 125px 6%;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(184, 149, 72, 0.075), transparent 55%),
+    var(--black);
+}
+
+.events-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.events-background-ornament {
+  position: absolute;
+  top: 100px;
+  right: -120px;
+  color: rgba(184, 149, 72, 0.055);
+  font-size: 440px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.events-heading {
+  max-width: 700px;
+  margin: 0 auto 75px;
+  text-align: center;
+}
+
+.events-heading-symbol {
+  display: block;
+  margin: 22px 0;
+  color: var(--gold);
+  font-size: 24px;
+}
+
+.events-heading h2 {
+  margin-bottom: 18px;
+  color: var(--gold-light);
+  font-family: "Cinzel", serif;
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.events-heading p {
+  max-width: 550px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.events-heading-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 28px;
+  color: var(--gold);
+}
+
+.events-heading-line span {
+  width: 75px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.events-heading-line span:last-child {
+  transform: rotate(180deg);
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.event-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 440px;
+  padding: 35px;
+  overflow: hidden;
+  border: 1px solid rgba(184, 149, 72, 0.3);
+  background:
+    linear-gradient(145deg, rgba(184, 149, 72, 0.055), transparent 45%),
+    #11100d;
+  transition:
+    border-color 0.4s ease,
+    transform 0.4s ease,
+    background 0.4s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold-light);
+  background:
+    linear-gradient(145deg, rgba(184, 149, 72, 0.11), transparent 50%),
+    #15120d;
+}
+
+.event-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.event-symbol {
+  color: var(--gold-light);
+  font-size: 42px;
+  line-height: 1;
+}
+
+.event-number {
+  color: var(--gold-dark);
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.event-subtitle {
+  color: var(--gold);
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.event-card-heading h3 {
+  margin: 9px 0 13px;
+  color: var(--ivory);
+  font-family: "Cinzel", serif;
+  font-size: clamp(21px, 2.5vw, 28px);
+  font-weight: 500;
+}
+
+.event-card-heading p {
+  max-width: 500px;
+  min-height: 55px;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.event-divider {
+  width: 100%;
+  height: 1px;
+  margin: 25px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(184, 149, 72, 0.6),
+    rgba(184, 149, 72, 0.08)
+  );
+}
+
+.event-details {
+  display: grid;
+  gap: 19px;
+  margin-bottom: 28px;
+}
+
+.event-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--gold-light);
+}
+
+.event-detail svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  stroke-width: 1.5;
+}
+
+.event-detail div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.event-detail span {
+  color: var(--gold-dark);
+  font-family: "Cinzel", serif;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.event-detail strong {
+  color: var(--ivory);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.event-detail small {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.event-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.event-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 10px 16px;
+  border: 1px solid var(--gold);
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.event-action.primary {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.event-action.primary:hover {
+  border-color: var(--gold-light);
+  background: var(--gold-light);
+}
+
+.event-action.secondary {
+  background: transparent;
+  color: var(--gold-light);
+}
+
+.event-action.secondary:hover {
+  background: rgba(184, 149, 72, 0.12);
+}
+
+.event-card-corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: var(--gold-light);
+  border-style: solid;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.event-card-corner.top-left {
+  top: 10px;
+  left: 10px;
+  border-width: 1px 0 0 1px;
+}
+
+.event-card-corner.top-right {
+  top: 10px;
+  right: 10px;
+  border-width: 1px 1px 0 0;
+}
+
+.event-card-corner.bottom-left {
+  bottom: 10px;
+  left: 10px;
+  border-width: 0 0 1px 1px;
+}
+
+.event-card-corner.bottom-right {
+  right: 10px;
+  bottom: 10px;
+  border-width: 0 1px 1px 0;
+}
+
+.events-bottom-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 65px;
+  color: var(--gold-light);
+  text-align: center;
+}
+
+.events-bottom-note span {
+  color: var(--gold);
+  font-size: 19px;
+}
+
+.events-bottom-note p {
+  color: var(--text-muted);
+  font-size: 18px;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .events-section {
+    padding: 100px 5%;
+  }
+
+  .events-grid {
+    gap: 20px;
+  }
+
+  .event-card {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 650px) {
+  .events-section {
+    padding: 85px 5%;
+  }
+
+  .events-heading {
+    margin-bottom: 48px;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-card {
+    min-height: auto;
+    padding: 28px 23px;
+  }
+
+  .event-card-heading p {
+    min-height: auto;
+  }
+
+  .event-card-actions {
+    flex-direction: column;
+  }
+
+  .event-action {
+    width: 100%;
+  }
+
+  .events-bottom-note {
+    gap: 10px;
+    margin-top: 45px;
+  }
+
+  .events-bottom-note p {
+    font-size: 16px;
+  }
+
+  .events-background-ornament {
+    font-size: 250px;
+  }
+}

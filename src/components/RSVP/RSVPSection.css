@@ -1,0 +1,365 @@
+.rsvp-section {
+  position: relative;
+  overflow: hidden;
+  padding: 125px 6%;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(184, 149, 72, 0.1),
+      transparent 60%
+    ),
+    #0d0b08;
+}
+
+.rsvp-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.rsvp-ornament {
+  position: absolute;
+  color: rgba(184, 149, 72, 0.06);
+  font-size: 330px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.rsvp-ornament-left {
+  top: 120px;
+  left: -130px;
+}
+
+.rsvp-ornament-right {
+  right: -130px;
+  bottom: 100px;
+}
+
+.rsvp-heading {
+  max-width: 650px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.rsvp-heading-symbol {
+  display: block;
+  margin: 20px 0;
+  color: var(--gold-light);
+  font-size: 32px;
+}
+
+.rsvp-heading h2 {
+  margin-bottom: 18px;
+  color: var(--gold-light);
+  font-family: "Cinzel", serif;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 500;
+}
+
+.rsvp-heading p {
+  color: var(--text-muted);
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.rsvp-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 27px;
+  color: var(--gold);
+}
+
+.rsvp-divider span {
+  width: 75px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.rsvp-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.rsvp-form,
+.rsvp-success {
+  padding: 45px;
+  border: 1px solid rgba(184, 149, 72, 0.4);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(184, 149, 72, 0.07),
+      transparent 45%
+    ),
+    #11100d;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3);
+}
+
+.rsvp-form-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 35px;
+  color: var(--gold-light);
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.rsvp-form-intro svg {
+  color: var(--gold);
+}
+
+.rsvp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 25px;
+}
+
+.rsvp-field > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-light);
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+}
+
+.rsvp-field input:not([type="checkbox"]),
+.rsvp-field select,
+.rsvp-field textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 15px;
+  border: 1px solid rgba(184, 149, 72, 0.28);
+  border-radius: 0;
+  outline: none;
+  background: #090806;
+  color: var(--ivory);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  transition: border-color 0.3s ease;
+}
+
+.rsvp-field input:focus,
+.rsvp-field select:focus,
+.rsvp-field textarea:focus {
+  border-color: var(--gold-light);
+}
+
+.rsvp-field input::placeholder,
+.rsvp-field textarea::placeholder {
+  color: #817965;
+}
+
+.rsvp-field textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.rsvp-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.rsvp-attendance-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rsvp-attendance-options button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid rgba(184, 149, 72, 0.35);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rsvp-attendance-options button:hover,
+.rsvp-attendance-options button.selected {
+  border-color: var(--gold);
+  background: rgba(184, 149, 72, 0.13);
+  color: var(--gold-light);
+}
+
+.rsvp-function-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rsvp-function-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid rgba(184, 149, 72, 0.25);
+  background: rgba(0, 0, 0, 0.15);
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rsvp-function-option.selected {
+  border-color: var(--gold);
+  background: rgba(184, 149, 72, 0.1);
+  color: var(--gold-light);
+}
+
+.rsvp-function-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.rsvp-custom-checkbox {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--gold-dark);
+  color: transparent;
+  font-size: 12px;
+}
+
+.rsvp-function-option.selected .rsvp-custom-checkbox {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--black);
+}
+
+.rsvp-function-option:focus-within {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.rsvp-error {
+  margin-bottom: 18px;
+  color: #e99a87;
+  font-size: 15px;
+}
+
+.rsvp-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 10px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--black);
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rsvp-submit-button:hover {
+  border-color: var(--gold-light);
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.rsvp-deadline {
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-style: italic;
+  text-align: center;
+}
+
+.rsvp-success {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  padding: 65px 45px;
+  text-align: center;
+}
+
+.rsvp-success > svg {
+  color: var(--gold-light);
+}
+
+.rsvp-success h3 {
+  color: var(--gold-light);
+  font-family: "Cinzel", serif;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 500;
+}
+
+.rsvp-success p {
+  max-width: 520px;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.rsvp-success .rsvp-submit-button {
+  max-width: 300px;
+}
+
+@media (max-width: 650px) {
+  .rsvp-section {
+    padding: 85px 5%;
+  }
+
+  .rsvp-form,
+  .rsvp-success {
+    padding: 28px 20px;
+  }
+
+  .rsvp-fields-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .rsvp-function-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rsvp-attendance-options {
+    grid-template-columns: 1fr;
+  }
+
+  .rsvp-form-intro {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .rsvp-ornament {
+    font-size: 190px;
+  }
+}
+.rsvp-field-hint {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.rsvp-function-option {
+  user-select: none;
+}

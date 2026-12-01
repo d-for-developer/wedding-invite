@@ -1,0 +1,179 @@
+
+.blessings-page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 80px 18px 30px;
+  background:
+    radial-gradient(ellipse at center, rgba(184, 149, 72, .12), transparent 65%),
+    #080807;
+}
+
+/* Main card */
+.blessings-page-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 55px 45px;
+  border: 1px solid rgba(184, 149, 72, .45);
+  background: #11100d;
+  text-align: center;
+}
+
+.blessings-page-heart {
+  display: block;
+  margin: 25px auto;
+  color: var(--gold-light);
+}
+
+.blessings-page-card h1 {
+  color: var(--gold-light);
+  font-family: "Cinzel", serif;
+  font-size: clamp(27px, 5vw, 40px);
+  font-weight: 500;
+}
+
+.blessings-page-description {
+  margin: 20px 0 35px;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* Form */
+.blessings-page-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  text-align: left;
+}
+
+.blessings-page-card label {
+  margin-top: 12px;
+  color: var(--gold-light);
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+}
+
+.blessings-page-card input,
+.blessings-page-card textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(184, 149, 72, .35);
+  border-radius: 0;
+  outline: none;
+  background: #080807;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 17px;
+}
+
+.blessings-page-card input:focus,
+.blessings-page-card textarea:focus {
+  border-color: var(--gold-light);
+}
+
+.blessings-page-card form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--black);
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* Thank you message */
+.blessings-thankyou {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.blessings-thankyou > svg {
+  color: var(--gold-light);
+}
+
+.blessings-thankyou p {
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.blessings-thankyou span {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+/* Close button - Desktop and all screen sizes */
+.blessings-page .blessings-close-button {
+  position: fixed;
+  top: 25px;
+  right: 30px;
+  left: auto;
+  bottom: auto;
+
+  width: 46px;
+  height: 46px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(184, 149, 72, 0.7);
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    rgba(184, 149, 72, 0.15),
+    rgba(8, 8, 7, 0.95)
+  );
+
+  color: var(--gold-light);
+  cursor: pointer;
+  z-index: 99999;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  box-shadow:
+    0 0 15px rgba(184, 149, 72, 0.08),
+    inset 0 0 10px rgba(184, 149, 72, 0.05);
+
+  transition: all 0.35s ease;
+}
+
+.blessings-page .blessings-close-button:hover {
+  border-color: var(--gold-light);
+  background: var(--gold);
+  color: var(--black);
+  box-shadow: 0 0 20px rgba(184, 149, 72, 0.3);
+  transform: rotate(90deg);
+}
+
+.blessings-page .blessings-close-button:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 5px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .blessings-page-card {
+    padding: 38px 22px;
+  }
+
+  .blessings-page .blessings-close-button {
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+  }
+}
