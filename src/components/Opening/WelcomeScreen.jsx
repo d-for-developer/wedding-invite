@@ -5,6 +5,8 @@ import {
   Sparkles,
   Heart,
   ArrowRight,
+  CalendarDays,
+  MapPin,
 } from "lucide-react";
 
 import { weddingData } from "../../data/weddingData";
@@ -21,7 +23,7 @@ const particles = Array.from({ length: 35 }, (_, i) => ({
 export default function WelcomeScreen({ onEnter }) {
   const [opening, setOpening] = useState(false);
 
-  const { groom, bride, invitation } = weddingData;
+  const { groom, bride, invitation, wedding } = weddingData;
 
   const handleOpen = () => {
     if (opening) return;
@@ -61,9 +63,17 @@ export default function WelcomeScreen({ onEnter }) {
           ))}
         </div>
 
-        {/* Decorative mandala */}
+        {/* Background ornaments */}
         <div className="mandala mandala-one">✺</div>
         <div className="mandala mandala-two">✺</div>
+
+        {/* Invitation frame */}
+        <div className="welcome-frame">
+          <span className="frame-corner frame-top-left" />
+          <span className="frame-corner frame-top-right" />
+          <span className="frame-corner frame-bottom-left" />
+          <span className="frame-corner frame-bottom-right" />
+        </div>
 
         {/* Main invitation content */}
         <motion.div
@@ -74,7 +84,7 @@ export default function WelcomeScreen({ onEnter }) {
         >
           <div className="top-ornament">
             <span />
-            <Sparkles size={19} />
+            <Sparkles size={18} strokeWidth={1.3} />
             <span />
           </div>
 
@@ -82,39 +92,65 @@ export default function WelcomeScreen({ onEnter }) {
             {invitation.heading}
           </p>
 
+          {/* Couple initials */}
           <div className="welcome-monogram">
             <span>{groom.name.charAt(0)}</span>
-            <Heart className="monogram-heart" size={22} />
+            <Heart className="monogram-heart" size={17} />
             <span>{bride.name.charAt(0)}</span>
           </div>
 
+          {/* Couple names */}
           <h1 className="welcome-names">
-            {groom.name}
+            <span className="welcome-name">{groom.name}</span>
+
             <span className="ampersand">&</span>
-            {bride.name}
+
+            <span className="welcome-name">{bride.name}</span>
           </h1>
 
           <div className="gold-divider">
             <span />
-            <Sparkles size={15} />
+            <Sparkles size={15} strokeWidth={1.3} />
             <span />
           </div>
-
-          <p className="welcome-description">
-            {invitation.message}
-          </p>
 
           <p className="welcome-subtitle">
             {invitation.subtitle}
           </p>
 
+          <p className="welcome-description">
+            {invitation.message}
+          </p>
+
+          {/* Wedding date and venue */}
+          <div className="welcome-details">
+            {wedding.displayDate && (
+              <div className="welcome-detail">
+                <CalendarDays size={15} />
+                <span>{wedding.displayDate}</span>
+              </div>
+            )}
+
+            {wedding.venue && (
+              <div className="welcome-detail">
+                <MapPin size={15} />
+                <span>
+                  {wedding.venue}
+                  {wedding.location ? `, ${wedding.location}` : ""}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Open invitation */}
           <button
+            type="button"
             className="open-invitation-button"
             onClick={handleOpen}
             disabled={opening}
           >
             <span>{invitation.buttonText}</span>
-            <ArrowRight size={17} />
+            <ArrowRight size={17} strokeWidth={1.5} />
           </button>
 
           <p className="welcome-footer">
@@ -122,7 +158,7 @@ export default function WelcomeScreen({ onEnter }) {
           </p>
         </motion.div>
 
-        {/* Left and right curtains */}
+        {/* Royal curtains */}
         <div className="curtains">
           <div className="curtain curtain-left">
             <div className="curtain-pattern" />
@@ -135,7 +171,7 @@ export default function WelcomeScreen({ onEnter }) {
           </div>
         </div>
 
-        {/* Opening overlay */}
+        {/* Opening transition */}
         {opening && (
           <motion.div
             className="opening-overlay"
