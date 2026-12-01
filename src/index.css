@@ -76,15 +76,6 @@ img {
 }
 
 
-/* Section navigation offset */
-html {
-  scroll-padding-top: 90px;
-}
-
-section[id] {
-  scroll-margin-top: 20px;
-}
-
 /* Consistent section typography */
 .section-eyebrow {
   text-transform: uppercase;

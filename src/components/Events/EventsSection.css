@@ -1,9 +1,14 @@
 .events-section {
   position: relative;
   overflow: hidden;
-  padding: 125px 6%;
+  padding: 40px 6% 125px;
+
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(184, 149, 72, 0.075), transparent 55%),
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(184, 149, 72, 0.075),
+      transparent 55%
+    ),
     var(--black);
 }
 
@@ -299,9 +304,10 @@
   font-style: italic;
 }
 
+
 @media (max-width: 900px) {
   .events-section {
-    padding: 100px 5%;
+    padding: 55px 5% 100px;
   }
 
   .events-grid {
@@ -315,7 +321,7 @@
 
 @media (max-width: 650px) {
   .events-section {
-    padding: 85px 5%;
+    padding: 45px 5% 75px;
   }
 
   .events-heading {

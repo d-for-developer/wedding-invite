@@ -1,208 +1,226 @@
 
+/* =========================================
+   ROYAL WEDDING - VERTICAL NAVIGATION
+========================================= */
+
 .royal-navbar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 50;
+  position: fixed;
+  top: 50%;
+  right: 45px;
+  left: auto;
+  bottom: auto;
 
-  background: linear-gradient(
-    180deg,
-    rgba(5, 5, 4, 0.95),
-    rgba(5, 5, 4, 0.4),
-    transparent
-  );
-
-  border-bottom: 1px solid rgba(184, 149, 72, 0.16);
-}
-
-.navbar-inner {
-  width: min(92%, 1450px);
-  min-height: 100px;
-  margin: auto;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.navbar-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: var(--gold-light);
-}
-
-.navbar-monogram {
-  width: 49px;
-  height: 49px;
-
-  border: 1px solid var(--gold);
-  border-radius: 50%;
+  width: auto;
+  transform: translateY(-50%);
 
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2px;
 
-  font-family: 'Great Vibes', cursive;
-  font-size: 22px;
+  padding: 0;
+  margin: 0;
 
-  box-shadow: 0 0 20px rgba(184, 149, 72, 0.15);
+  background: transparent;
+  border: none;
+
+  z-index: 1000;
 }
 
-.navbar-monogram svg {
-  color: #dfc27b;
-}
-
-.navbar-logo-text {
-  font-family: 'Cinzel', serif;
-  font-size: 13px;
-  letter-spacing: 1px;
+.royal-navbar-links {
   display: flex;
-  align-items: center;
-  gap: 5px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 21px;
 }
 
-.navbar-logo-text small {
-  font-family: 'Great Vibes', cursive;
-  font-size: 21px;
-  color: var(--gold);
-}
+/* =========================================
+   NAVIGATION TEXT
+========================================= */
 
-.desktop-navigation {
-  display: flex;
-  align-items: center;
-  gap: clamp(20px, 3vw, 45px);
-}
-
-.desktop-navigation a {
+.royal-nav-link {
   position: relative;
-  color: rgba(245, 236, 216, 0.8);
+  display: inline-block;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  font-weight: 300;
+
+  letter-spacing: 2.5px;
+  line-height: 1.3;
+
+  text-transform: uppercase;
   text-decoration: none;
 
-  font-family: 'Cinzel', serif;
-  font-size: 10px;
-  letter-spacing: 1.5px;
+  color: rgba(245, 236, 216, 0.58);
 
-  padding: 10px 0;
-  transition: color 0.3s ease;
+  transform-origin: right center;
+
+  transition:
+    color 0.4s ease,
+    transform 0.4s ease,
+    letter-spacing 0.4s ease;
 }
 
-.desktop-navigation a::after {
+/* =========================================
+   GOLD UNDERLINE
+========================================= */
+
+.royal-nav-link::after {
   content: "";
+
   position: absolute;
-  bottom: 2px;
-  left: 0;
+  right: 0;
+  bottom: -6px;
+
   width: 0;
   height: 1px;
 
   background: var(--gold-light);
+
   transition: width 0.4s ease;
 }
 
-.desktop-navigation a:hover {
+/* =========================================
+   HOVER & ACTIVE STATE
+========================================= */
+
+.royal-nav-link:hover,
+.royal-nav-link.active {
   color: var(--gold-light);
+
+  transform: scale(1.18);
+  letter-spacing: 3px;
 }
 
-.desktop-navigation a:hover::after {
+.royal-nav-link:hover::after,
+.royal-nav-link.active::after {
   width: 100%;
 }
 
-.navbar-rsvp {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+/* =========================================
+   TABLET
+========================================= */
 
-  padding: 12px 24px;
+@media (max-width: 1024px) and (min-width: 769px) {
+  .royal-navbar {
+    right: 25px;
+  }
 
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
+  .royal-navbar-links {
+    gap: 18px;
+  }
 
-  text-decoration: none;
-  font-family: 'Cinzel', serif;
-  font-size: 10px;
-  letter-spacing: 2px;
+  .royal-nav-link {
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
 
-  transition: all 0.3s ease;
+  .royal-nav-link:hover,
+  .royal-nav-link.active {
+    font-size: 13px;
+    transform: scale(1.12);
+  }
 }
 
-.navbar-rsvp:hover {
-  background: var(--gold);
-  color: var(--black);
-  box-shadow: 0 0 25px rgba(184, 149, 72, 0.3);
-}
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
 
-.navbar-rsvp span {
-  font-size: 17px;
-}
+@media (max-width: 768px) {
+  .royal-navbar {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
 
-.mobile-menu-button {
-  display: none;
-  border: 0;
-  background: transparent;
-  color: var(--gold-light);
-  padding: 8px;
-}
+    width: 100%;
 
-.mobile-navigation {
-  display: none;
-}
+    transform: none;
 
-@media (max-width: 950px) {
-  .desktop-navigation,
-  .navbar-rsvp {
+    padding: 15px 12px;
+
+    background: rgba(8, 8, 7, 0.94);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: none;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .royal-navbar::-webkit-scrollbar {
     display: none;
   }
 
-  .mobile-menu-button {
-    display: flex;
+  .royal-navbar-links {
+    width: max-content;
+    min-width: 100%;
+
+    flex-direction: row;
     align-items: center;
     justify-content: center;
+
+    gap: 24px;
   }
 
-  .mobile-navigation {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+  .royal-nav-link {
+    flex-shrink: 0;
 
-    background: rgba(8, 8, 7, 0.98);
-    border-top: 1px solid rgba(184, 149, 72, 0.2);
-    padding: 15px 7% 25px;
+    font-size: 11px;
+    font-weight: 300;
+
+    letter-spacing: 1.3px;
+    white-space: nowrap;
+
+    transform: none;
   }
 
-  .mobile-navigation a {
-    padding: 15px 0;
-    border-bottom: 1px solid rgba(184, 149, 72, 0.12);
-
-    color: var(--ivory);
-    font-family: 'Cinzel', serif;
+  .royal-nav-link:hover,
+  .royal-nav-link.active {
     font-size: 12px;
-    letter-spacing: 2px;
-    text-decoration: none;
+    letter-spacing: 1.5px;
+    transform: none;
   }
 
-  .mobile-navigation .mobile-rsvp {
-    margin-top: 15px;
-    text-align: center;
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
+  .royal-nav-link::after {
+    bottom: -5px;
   }
 }
 
-@media (max-width: 480px) {
-  .navbar-inner {
-    min-height: 76px;
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+  .royal-navbar {
+    padding: 13px 10px;
   }
 
-  .navbar-logo-text {
-    font-size: 11px;
+  .royal-navbar-links {
+    justify-content: flex-start;
+    gap: 19px;
   }
 
-  .navbar-monogram {
-    width: 42px;
-    height: 42px;
+  .royal-nav-link {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.royal-nav-link:focus-visible {
+  outline: 1px solid var(--gold-light);
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-nav-link,
+  .royal-nav-link::after {
+    transition: none;
   }
 }

@@ -1,6 +1,6 @@
 .gallery-section {
   position: relative;
-  padding: 125px 6%;
+  padding: 65px 6%;
   overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 50%, rgba(184,149,72,.07), transparent 60%),
@@ -277,7 +277,7 @@
 
 @media (max-width: 600px) {
   .gallery-section {
-    padding: 85px 5%;
+    padding: 65px 5%;
   }
 
   .gallery-grid {

@@ -1,7 +1,7 @@
 
 .story-section {
   position: relative;
-  padding: 125px 6% 110px;
+  padding: 65px 6% 110px;
   overflow: hidden;
 
   background:
@@ -207,7 +207,7 @@
 
 @media (max-width: 700px) {
   .story-section {
-    padding: 90px 6% 80px;
+    padding: 65px 6% 80px;
   }
 
   .story-heading {

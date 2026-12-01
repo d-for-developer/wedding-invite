@@ -1,4 +1,8 @@
 
+/* =========================================
+   MAIN WEDDING INTRO SECTION
+========================================= */
+
 .main-wedding {
   min-height: 100svh;
   display: flex;
@@ -28,7 +32,7 @@
 
 .main-eyebrow,
 .next-milestone {
-  font-family: 'Cinzel', serif;
+  font-family: "Cinzel", serif;
   color: var(--gold-light);
   font-size: 10px;
   letter-spacing: 4px;
@@ -38,14 +42,14 @@
   margin: 30px 0;
   display: flex;
   flex-direction: column;
-  font-family: 'Cinzel', serif;
+  font-family: "Cinzel", serif;
   font-weight: 500;
   font-size: clamp(40px, 9vw, 85px);
   color: var(--gold-light);
 }
 
 .main-wedding h1 span {
-  font-family: 'Great Vibes', cursive;
+  font-family: "Great Vibes", cursive;
   font-size: 55px;
 }
 
@@ -58,6 +62,7 @@
   height: 1px;
   width: 150px;
   margin: 35px auto;
+
   background: linear-gradient(
     90deg,
     transparent,
@@ -65,6 +70,10 @@
     transparent
   );
 }
+
+/* =========================================
+   ANIMATIONS
+========================================= */
 
 @keyframes mainReveal {
   from {
@@ -78,6 +87,10 @@
   }
 }
 
+/* =========================================
+   MAIN WEBSITE WRAPPER
+========================================= */
+
 .wedding-website {
   position: relative;
   width: 100%;
@@ -86,9 +99,17 @@
   overflow: clip;
 }
 
+/* =========================================
+   LENIS SMOOTH SCROLL
+========================================= */
+
 html.lenis,
 html.lenis body {
   height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto !important;
 }
 
 .lenis.lenis-smooth {
@@ -97,4 +118,24 @@ html.lenis body {
 
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
+}
+
+/* =========================================
+   MOBILE NAVIGATION SPACE
+========================================= */
+
+@media (max-width: 768px) {
+  .wedding-website {
+    padding-bottom: 55px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .main-wedding-content {
+    animation: none;
+  }
 }

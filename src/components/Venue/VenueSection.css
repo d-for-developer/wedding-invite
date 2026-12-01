@@ -1,6 +1,6 @@
 .venue-section {
   position: relative;
-  padding: 125px 6%;
+  padding: 65px 6%;
   overflow: hidden;
   background:
     radial-gradient(
@@ -278,7 +278,7 @@
 
 @media (max-width: 600px) {
   .venue-section {
-    padding: 85px 5%;
+    padding: 65px 5%;
   }
 
   .venue-heading {

@@ -12,17 +12,15 @@ import BlessingsPage from "./pages/BlessingsPage";
 
 import "./App.css";
 
-// Register GSAP plugins once
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
-  const [entered, setEntered] = useState(
-    window.location.pathname === "/blessings"
-  );
+  const isBlessingsPage = window.location.pathname === "/blessings";
 
+  const [entered, setEntered] = useState(isBlessingsPage);
 
   useEffect(() => {
-    if (!entered) return;
+    if (!entered || isBlessingsPage) return;
 
     // Initialize Lenis
     const lenis = new Lenis({
@@ -32,7 +30,10 @@ export default function App() {
       touchMultiplier: 1,
     });
 
-    // Sync Lenis with GSAP ScrollTrigger
+    // Make Lenis accessible to Navbar
+    window.__weddingLenis = lenis;
+
+    // Synchronize Lenis with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
 
     // GSAP animation ticker
@@ -41,26 +42,27 @@ export default function App() {
     };
 
     gsap.ticker.add(updateLenis);
-
-    // Prevent GSAP lag smoothing conflicts
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger after page initialization
+    // Refresh ScrollTrigger after initialization
     const refreshTimer = window.setTimeout(() => {
       ScrollTrigger.refresh();
     }, 500);
 
-    // Cleanup
     return () => {
       window.clearTimeout(refreshTimer);
 
       gsap.ticker.remove(updateLenis);
 
+      if (window.__weddingLenis === lenis) {
+        delete window.__weddingLenis;
+      }
+
       lenis.destroy();
     };
-  }, [entered]);
+  }, [entered, isBlessingsPage]);
 
-  if (window.location.pathname === "/blessings") {
+  if (isBlessingsPage) {
     return <BlessingsPage />;
   }
 

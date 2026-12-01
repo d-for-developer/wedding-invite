@@ -1,7 +1,7 @@
 .rsvp-section {
   position: relative;
   overflow: hidden;
-  padding: 125px 6%;
+  padding: 65px 6%;
   background:
     radial-gradient(
       ellipse at 50% 45%,
@@ -324,7 +324,7 @@
 
 @media (max-width: 650px) {
   .rsvp-section {
-    padding: 85px 5%;
+    padding: 65px 5%;
   }
 
   .rsvp-form,
